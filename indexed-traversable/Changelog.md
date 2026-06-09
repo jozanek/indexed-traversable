@@ -1,3 +1,10 @@
+# 0.1.6 [unreleased]
+
+- Document the laws of `FunctorWithIndex`, `FoldableWithIndex`, and
+  `TraversableWithIndex`: the `fmap`/`foldMap`/`traverse` compatibility laws,
+  agreement with `imapDefault`/`ifoldMapDefault`, and index uniqueness/stability.
+  Resolves <https://github.com/ekmett/lens/issues/745>.
+
 # 0.1.5 [2026-05-07]
 
 - Use automatic flags for compatibility conditionals
