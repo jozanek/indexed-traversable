@@ -75,11 +75,6 @@ import CoerceCompat
 -- @
 -- 'fmap' f ≡ 'imap' ('const' f)
 -- @
---
--- The index of an element is determined by its position in the structure, not
--- by the element's value, so 'imap' leaves the indices unchanged. The indices
--- visited within a single structure should be distinct, and are the same
--- indices, in the same order, used by 'ifoldMap' and 'itraverse'.
 class Functor f => FunctorWithIndex i f | f -> i where
   -- | Map with access to the index.
   imap :: (i -> a -> b) -> f a -> f b
@@ -107,8 +102,7 @@ imapDefault f = runIdentity #. itraverse (Identity #.. f)
 -- @
 --
 -- When the same type is also a 'FunctorWithIndex' or 'TraversableWithIndex',
--- all three must agree on the index assigned to each element (see
--- 'FunctorWithIndex').
+-- all three agree on the index assigned to each element.
 class Foldable f => FoldableWithIndex i f | f -> i where
   --
   -- | Fold a container by mapping value to an arbitrary 'Monoid' with access to the index @i@.
@@ -270,7 +264,7 @@ class (Foldable1 f, FoldableWithIndex i f) => Foldable1WithIndex i f | f -> i wh
 -- @
 --
 -- so 'itraverse' visits every element exactly once, in order, pairing it with
--- the same index used by 'imap' and 'ifoldMap' (see 'FunctorWithIndex').
+-- the same index used by 'imap' and 'ifoldMap'.
 class (FunctorWithIndex i t, FoldableWithIndex i t, Traversable t) => TraversableWithIndex i t | t -> i where
   -- | Traverse an indexed container.
   --
